@@ -10,15 +10,17 @@ class User extends BaseEntity
     private DateTimeImmutable $createdAt;
     private string $firstName;
     private string $lastName;
+    private string $agency;
 
 
-    public function __construct(string $_email, string $_password, DateTimeImmutable $_createdAt, string $_firstName, string $_lastName)
+    public function __construct(string $_email, string $_password, DateTimeImmutable $_createdAt, string $_firstName, string $_lastName, string $_agency)
     {
         $this->email = $_email;
         $this->password = $_password;
         $this->createdAt = $_createdAt;
         $this->firstName = $_firstName;
         $this->lastName = $_lastName;
+        $this->agency = $_agency;
     }
 
     function GetId(): int
@@ -86,5 +88,15 @@ class User extends BaseEntity
     function SetLastName(string $_lastName)
     {
         $this->lastName = $_lastName;
+    }
+
+    function GetAgency(): string
+    {
+        return $this->agency;
+    }
+
+    function SetAgency(string $_agency)
+    {
+        $this->agency = $_agency;
     }
 }

@@ -7,9 +7,9 @@ class UserController extends BaseController
 {
 
     //basic new user management
-    function CreateUser(string $_email, string $_password, DateTimeImmutable $_createdAt, string $_firstName, string $_lastName): ?User
+    function CreateUser(string $_email, string $_password, DateTimeImmutable $_createdAt, string $_firstName, string $_lastName, string $_agency): ?User
     {
-        $newUser  = new User($_email, $_password, $_createdAt,  $_firstName, $_lastName);
+        $newUser  = new User($_email, $_password, $_createdAt,  $_firstName, $_lastName,$_agency);
         return $newUser->CheckIntegrity() ? $newUser : null;
     }
 
@@ -34,7 +34,7 @@ class UserController extends BaseController
 
             for ($i = 0; $i < count($_userArray); $i++) {
                 if ($_userArray[$i]->CheckIntegrity() && !$this->CheckUserAlreadyExist($_userArray[$i]->GetEmail())) {
-                    $valuesForSQL .= "(DEFAULT, :email_{$i}, :password_{$i}, :created_at_{$i}, :first_name_{$i},:last_name_{$i})";
+                    $valuesForSQL .= "(DEFAULT, :email_{$i}, :password_{$i}, :created_at_{$i}, :first_name_{$i},:last_name_{$i}, :agency_{$i})";
                     if ($i < (count($_userArray) - 1))
                         $valuesForSQL .= ",";
                 } else {
@@ -48,17 +48,24 @@ class UserController extends BaseController
                 $sql = "INSERT INTO users VALUES{$valuesForSQL}";
                 $results = $this->dbh->prepare($sql);
                 for ($i = 0; $i < count($_userArray); $i++) {
-                    $results->bindParam(":first_name_{$i}", $_userArray[$i]->GetFirstName(), PDO::PARAM_STR);
-                    $results->bindParam(":last_name_{$i}", $_userArray[$i]->GetLastName(), PDO::PARAM_STR);
 
+                    $userFirstName = $_userArray[$i]->GetFirstName();
+                    $results->bindParam(":first_name_{$i}", $userFirstName, PDO::PARAM_STR);
 
-                    $results->bindParam(":email_{$i}", $_userArray[$i]->GetEmail(), PDO::PARAM_STR);
+                    $userLastName = $_userArray[$i]->GetLastName();
+                    $results->bindParam(":last_name_{$i}", $userLastName, PDO::PARAM_STR);
+
+                    $userMail = $_userArray[$i]->GetEmail();
+                    $results->bindParam(":email_{$i}", $userMail, PDO::PARAM_STR);
+
                     $hashedPassword = password_hash($_userArray[$i]->GetPassword(), PASSWORD_DEFAULT);
-
-
                     $results->bindParam(":password_{$i}", $hashedPassword, PDO::PARAM_STR);
-                    $results->bindParam(":created_at_{$i}", $_userArray[$i]->GetCreatedAt()->format('Y-m-d H:i:s'));
 
+                    $userCreatedAt = $_userArray[$i]->GetCreatedAt()->format('Y-m-d H:i:s');
+                    $results->bindParam(":created_at_{$i}", $userCreatedAt);
+
+                    $userAgency = $_userArray[$i]->GetAgency();
+                    $results->bindParam(":agency_{$i}", $userAgency, PDO::PARAM_STR);
 
                     echo "adding {$_userArray[$i]->GetEmail()} \n";
                 }

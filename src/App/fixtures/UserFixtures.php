@@ -13,7 +13,7 @@ class UserFixtures
 
     function __construct()
     {
-        $this->pathToFixtureFile = __DIR__ . "/fixtures_files/fake_users_50.csv";
+        $this->pathToFixtureFile = __DIR__ . "/fixtures_files/utilisateurs_2025.csv";
         $this->userController = new UserController();
     }
 
@@ -34,10 +34,10 @@ class UserFixtures
 
                 $userParameter = array();
                 $num = count($data);
-                for ($c = 1; $c < $num; $c++) {
+                for ($c = 0; $c < $num; $c++) {
                     if ($row !== 0) {
-                        if ($c - 1 < count($parameters)) {
-                            $userParameter[$parameters[$c - 1]] = $data[$c];
+                        if ($c < count($parameters)) {
+                            $userParameter[$parameters[$c]] = $data[$c];
                         }
                     } else {
                         array_push($parameters, $data[$c]);
@@ -45,7 +45,7 @@ class UserFixtures
                 }
                 if ($row !== 0) {
                     $format = 'Y-m-d H:i:s';
-                    array_push($user, new User($userParameter["email"], $userParameter["password"], DateTimeImmutable::createFromFormat($format, $userParameter["created_at"]), $userParameter["first_name"], $userParameter["last_name"]));
+                    array_push($user, new User($userParameter["email"], $userParameter["password"], DateTimeImmutable::createFromFormat($format, $userParameter["created_at"]), $userParameter["first_name"], $userParameter["last_name"], $userParameter["agency"]));
                 }
                 $row++;
             }
