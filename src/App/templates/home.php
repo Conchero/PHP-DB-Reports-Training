@@ -1,8 +1,6 @@
 <?php 
 
 
-phpinfo(); 
-
 ?>
 
 
@@ -16,6 +14,11 @@ phpinfo();
 
 <body>
     <h1>Welcome Home</h1>
+
+    <canvas id="chart-canvas"></canvas>
 </body>
 
 </html>
+
+
+<script src="../frontend/chart.js"></script>

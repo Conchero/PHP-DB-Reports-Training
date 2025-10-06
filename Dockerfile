@@ -25,7 +25,17 @@ WORKDIR /app
 RUN --mount=type=bind,source=composer.json,target=composer.json \
     --mount=type=bind,source=composer.lock,target=composer.lock \
     --mount=type=cache,target=/tmp/cache \
-    composer install --no-dev --no-interaction
+    composer install --no-dev --no-interaction 
+
+
+
+FROM node:latest as deps-front 
+
+WORKDIR /app
+
+COPY package*.json /app/
+
+RUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm install
 
 ################################################################################
 
@@ -86,7 +96,10 @@ COPY ./docker-php-ext-openssl.ini "$PHP_INI_DIR/conf.d/"
 RUN apt-get install -y zlib1g-dev libzip-dev 
 
 # Copy the app dependencies from the previous install stage.
-COPY --from=deps app/vendor/ /var/www/html/vendor
+COPY --from=deps /app/vendor/ /var/www/html/vendor
+COPY --from=deps-front /app/node_modules/ /var/www/html/node_modules
+
+
 # Copy the app files from the app directory.
 COPY ./src/app /var/www/html
 

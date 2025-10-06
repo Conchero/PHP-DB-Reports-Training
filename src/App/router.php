@@ -23,9 +23,6 @@ switch ($cleanPath) {
     case '/':
         include './templates/home.php';
         break;
-    case '/fixture':
-        include './templates/fixtures_management.php';
-        break;
     default:
         echo 'Page introuvable - 505 ';
         break;

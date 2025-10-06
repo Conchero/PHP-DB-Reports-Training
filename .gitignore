@@ -2,3 +2,4 @@ db/
 README.Docker.md
 *.env
 /vendor
+/node_modules
