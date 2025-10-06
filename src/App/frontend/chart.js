@@ -1,4 +1,3 @@
-
 const ctx = document.getElementById('chart-canvas');
 
 new Chart(ctx, {
