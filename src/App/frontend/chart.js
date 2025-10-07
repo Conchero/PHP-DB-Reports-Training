@@ -21,7 +21,7 @@ async function GetChartInfo(_callback) {
 
 GetChartInfo((data) => {
 
-    new Chart(ctx, {
+    const yearChart = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: data.map(row => row[0]),
@@ -32,6 +32,19 @@ GetChartInfo((data) => {
             }]
         },
         options: {
+
+            onClick: (e) => {
+                const canvasPosition = Chart.helpers.getRelativePosition(e, yearChart);
+
+                // Substitute the appropriate scale IDs
+                const dataX = yearChart.scales.x.getValueForPixel(canvasPosition.x);
+                const dataY = yearChart.scales.y.getValueForPixel(canvasPosition.y);
+
+                if (dataX < data.length) {
+                    window.location.href = data[dataX][0].toLowerCase();
+                }
+
+            },
             scales: {
                 y: {
                     beginAtZero: true
@@ -39,6 +52,8 @@ GetChartInfo((data) => {
             }
         }
     });
+
+    console.log(yearChart);
 
 })
 
