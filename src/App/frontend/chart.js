@@ -18,3 +18,16 @@ new Chart(ctx, {
         }
     }
 });
+
+
+fetch("/backend/fetch/FetchChart.php").then(response => {
+    if(!response.ok){
+         throw new Error("Something went wrong!");
+    }
+    
+    return response.json();
+}).then((data) => {
+    console.log(data);
+}).catch(error => {
+    console.log(error);
+})
