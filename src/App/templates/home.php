@@ -1,7 +1,4 @@
 <?php
-require_once $_SERVER["DOCUMENT_ROOT"] . "/backend/services/ChartInfo.php";
-
-echo json_encode([ChartInfo::GetNBMonthlyUsers()]);
 
 ?>
 

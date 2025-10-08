@@ -41,7 +41,7 @@ GetChartInfo((data) => {
                 const dataY = yearChart.scales.y.getValueForPixel(canvasPosition.y);
 
                 if (dataX < data.length) {
-                    window.location.href = data[dataX][0].toLowerCase();
+                    window.location.href = `/new-user-details/${data[dataX][0].toLowerCase()}`;
                 }
 
             },
