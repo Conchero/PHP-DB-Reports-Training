@@ -1,6 +1,8 @@
 <?php
+// require_once $_SERVER["DOCUMENT_ROOT"] . "/backend/services/ChartInfo.php";
 
-var_dump($month);
+// ChartInfo::GetNewUsersForMonth($month);
+
 
 ?>
 
@@ -12,6 +14,14 @@ var_dump($month);
     <title>New User Details for <?= $month ?> </title>
 </head>
 <body>
+
+    <div width="200px" height="200px">
+        <input type="hidden" id="month-input" value=<?= $month ?>></input>
+        <canvas id="chart-canvas"></canvas>
+    </div>
+
+    <script src="../node_modules/chart.js/dist/chart.umd.min.js"></script>
+    <script src="../frontend/monthChart.js"></script>
     
 </body>
 </html>

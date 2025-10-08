@@ -16,11 +16,10 @@
     <h1>Welcome Home</h1>
 
     <div width="200px" height="200px">
-
         <canvas id="chart-canvas"></canvas>
     </div>
     <script src="../node_modules/chart.js/dist/chart.umd.min.js"></script>
-    <script src="../frontend/chart.js"></script>
+    <script src="../frontend/yearChart.js"></script>
 </body>
 
 </html>

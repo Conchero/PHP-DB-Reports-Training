@@ -4,7 +4,7 @@ const ctx = document.getElementById('chart-canvas');
 async function GetChartInfo(_callback) {
     try {
 
-        const response = await fetch("/backend/fetch/FetchChart.php");
+        const response = await fetch("/backend/fetch/FetchChart.php?type=year");
         if (!response.ok) {
             throw new Error("Something went wrong!");
         }
